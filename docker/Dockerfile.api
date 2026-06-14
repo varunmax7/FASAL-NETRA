@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps for geospatial libs
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgdal-dev libproj-dev libgeos-dev \
+    build-essential curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python deps
+COPY requirements.txt .
+RUN pip install --no-cache-dir \
+    fastapi uvicorn[standard] sqlalchemy[asyncio] asyncpg redis httpx \
+    pydantic>=2.5 loguru numpy pandas \
+    && pip install --no-cache-dir -r requirements.txt
+
+# Copy source
+COPY core/ ./core/
+COPY config/ ./config/
+COPY fasal_netra/ ./fasal_netra/
+COPY api/ ./api/
+
+ENV PYTHONPATH=/app
+ENV DATABASE_URL=postgresql+asyncpg://fasal:netra2024@postgis/fasal_netra
+
+EXPOSE 8000
+
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

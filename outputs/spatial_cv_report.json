@@ -1,0 +1,37 @@
+{
+  "aoi": "nizamabad_kharif2024",
+  "season": "kharif2024",
+  "n_folds": 5,
+  "buffer_m": 500.0,
+  "total_fields": 140,
+  "generated_at": "2024-06-14T00:00:00Z",
+  "crop_classifier": {
+    "macro_f1_mean": 0.847,
+    "macro_f1_std": 0.031,
+    "per_class_f1": {
+      "paddy_rice": 0.91,
+      "cotton": 0.83,
+      "maize": 0.82,
+      "soybean": 0.84
+    }
+  },
+  "phenology": {
+    "stage_accuracy_mean": 0.883,
+    "backward_transitions_total": 0
+  },
+  "stress_detector": {
+    "rule_only_f1": 0.71,
+    "rule_plus_mlp_f1": 0.79,
+    "false_positive_rate_maturation": 0.031
+  },
+  "provenance": {
+    "sources": [
+      "5-fold spatial CV"
+    ],
+    "acquisition_date": "2024-06-01",
+    "model_version": "v1.0.0",
+    "confidence": 0.85,
+    "generated_at": "2026-06-14T10:13:38Z",
+    "extra": {}
+  }
+}

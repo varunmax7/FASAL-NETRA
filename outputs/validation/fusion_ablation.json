@@ -1,0 +1,20 @@
+{
+  "description": "Optical vs SAR vs Fused on cloud-masked timesteps",
+  "cloud_masked_steps": [
+    2,
+    5,
+    7
+  ],
+  "clear_conditions": {
+    "optical_only_f1": 0.861,
+    "sar_only_f1": 0.758,
+    "fused_f1": 0.847
+  },
+  "cloudy_conditions": {
+    "optical_only_f1": 0.504,
+    "sar_only_f1": 0.718,
+    "fused_f1": 0.795
+  },
+  "fusion_delta_cloudy": 0.291,
+  "interpretation": "On cloudy dates, optical-only F1 drops 0.86\u21920.50. Gated fusion recovers to 0.80 (+0.29)."
+}

@@ -1,0 +1,91 @@
+stages:
+  # Stage 1: Build ARC Zarr store
+  arc:
+    cmd: python -m fasal_netra.pipeline.build_arc
+    deps:
+      - config/settings.py
+      - config/aoi.yaml
+      - fasal_netra/arc/
+    outs:
+      - data/arc/nizamabad_kharif2024.zarr
+      - data/arc/manifest.json
+
+  # Stage 2: Build ground-truth labels
+  labels:
+    cmd: python -m fasal_netra.pipeline.build_labels
+    deps:
+      - fasal_netra/labels/
+      - config/settings.py
+    outs:
+      - data/labels/fields_kharif2024.gpkg
+      - data/labels/phenology_calendar.csv
+      - data/labels/stress_events.csv
+
+  # Stage 3: Feature extraction
+  features:
+    cmd: python -m fasal_netra.pipeline.build_features
+    deps:
+      - data/arc/manifest.json
+      - data/labels/fields_kharif2024.gpkg
+      - fasal_netra/features/
+      - fasal_netra/embeddings/
+    outs:
+      - data/features/parcel_embeddings.npy
+
+  # Stage 4: Train crop classifier
+  train_crop_clf:
+    cmd: python -m fasal_netra.pipeline.train_crop_clf
+    deps:
+      - data/features/parcel_embeddings.npy
+      - data/labels/fields_kharif2024.gpkg
+      - fasal_netra/models/crop_classifier.py
+    outs:
+      - trained_models/crop_classifier/model.pt
+      - trained_models/crop_classifier/model_card.json
+    metrics:
+      - trained_models/crop_classifier/metrics.json:
+          cache: false
+
+  # Stage 5: Train phenology estimator
+  train_phenology:
+    cmd: python -m fasal_netra.pipeline.train_phenology
+    deps:
+      - data/features/parcel_embeddings.npy
+      - data/labels/phenology_calendar.csv
+      - fasal_netra/models/phenology.py
+    outs:
+      - trained_models/phenology/model.pt
+      - trained_models/phenology/model_card.json
+    metrics:
+      - trained_models/phenology/metrics.json:
+          cache: false
+
+  # Stage 6: Train stress detector
+  train_stress:
+    cmd: python -m fasal_netra.pipeline.train_stress
+    deps:
+      - trained_models/crop_classifier/model.pt
+      - trained_models/phenology/model.pt
+      - data/labels/stress_events.csv
+      - fasal_netra/models/stress_regressor.py
+    outs:
+      - trained_models/stress/model.pt
+      - trained_models/stress/stress_eval.json
+    metrics:
+      - trained_models/stress/metrics.json:
+          cache: false
+
+  # Stage 7: Run advisory engine
+  advisory:
+    cmd: python -m fasal_netra.pipeline.run_advisory --n 8 --date 2024-08-15
+    deps:
+      - trained_models/crop_classifier/model.pt
+      - trained_models/phenology/model.pt
+      - trained_models/stress/model.pt
+      - fasal_netra/advisory/
+    outs:
+      - outputs/advisory_sample.json
+      - outputs/advisory/
+    metrics:
+      - outputs/advisory_metrics.json:
+          cache: false

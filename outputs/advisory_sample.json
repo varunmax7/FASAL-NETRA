@@ -1,0 +1,250 @@
+[
+  {
+    "field_id": 1,
+    "decision_date": "2024-08-15",
+    "crop_class": "paddy_rice",
+    "irrigate": false,
+    "depth_mm": 0.0,
+    "volume_liters_ha": 0.0,
+    "days_until_critical": 6,
+    "current_depletion_mm": 12.1,
+    "raw_mm": 19.0,
+    "taw_mm": 95.0,
+    "stress_flag": false,
+    "stage": "reproductive",
+    "stress_level": "none",
+    "ks": 1.0,
+    "confidence": 0.85,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 12.1 mm (RAW = 19.0 mm, TAW = 95.0 mm). Water stress coefficient Ks = 1.000 (no water stress). No irrigation required at this time.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: paddy_rice"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.85,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 2,
+    "decision_date": "2024-08-15",
+    "crop_class": "cotton",
+    "irrigate": true,
+    "depth_mm": 15.0,
+    "volume_liters_ha": 150.0,
+    "days_until_critical": 1,
+    "current_depletion_mm": 159.7,
+    "raw_mm": 160.6,
+    "taw_mm": 247.0,
+    "stress_flag": true,
+    "stage": "reproductive",
+    "stress_level": "severe",
+    "ks": 1.0,
+    "confidence": 0.9,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 159.7 mm (RAW = 160.6 mm, TAW = 247.0 mm). Water stress coefficient Ks = 1.000 (no water stress). ML stress detector triggered (prob > 0.70); FAO-56 not yet at RAW (~1 day(s) to critical depletion). Precautionary irrigation advised.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: cotton"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.9,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 3,
+    "decision_date": "2024-08-15",
+    "crop_class": "maize",
+    "irrigate": false,
+    "depth_mm": 0.0,
+    "volume_liters_ha": 0.0,
+    "days_until_critical": 13,
+    "current_depletion_mm": 120.7,
+    "raw_mm": 156.8,
+    "taw_mm": 285.0,
+    "stress_flag": true,
+    "stage": "reproductive",
+    "stress_level": "moderate",
+    "ks": 1.0,
+    "confidence": 0.85,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 120.7 mm (RAW = 156.8 mm, TAW = 285.0 mm). Water stress coefficient Ks = 1.000 (no water stress). ML stress detector triggered (prob > 0.70); FAO-56 not yet at RAW (~13 day(s) to critical depletion). Precautionary irrigation advised.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: maize"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.85,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 4,
+    "decision_date": "2024-08-15",
+    "crop_class": "soybean",
+    "irrigate": true,
+    "depth_mm": 15.0,
+    "volume_liters_ha": 150.0,
+    "days_until_critical": 16,
+    "current_depletion_mm": 51.1,
+    "raw_mm": 95.0,
+    "taw_mm": 190.0,
+    "stress_flag": true,
+    "stage": "reproductive",
+    "stress_level": "severe",
+    "ks": 1.0,
+    "confidence": 0.9,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 51.1 mm (RAW = 95.0 mm, TAW = 190.0 mm). Water stress coefficient Ks = 1.000 (no water stress). ML stress detector triggered (prob > 0.70); FAO-56 not yet at RAW (~16 day(s) to critical depletion). Precautionary irrigation advised.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: soybean"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.9,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 5,
+    "decision_date": "2024-08-15",
+    "crop_class": "fallow",
+    "irrigate": false,
+    "depth_mm": 0.0,
+    "volume_liters_ha": 0.0,
+    "days_until_critical": 999,
+    "current_depletion_mm": 4.9,
+    "raw_mm": 45.6,
+    "taw_mm": 57.0,
+    "stress_flag": false,
+    "stage": "germination",
+    "stress_level": "none",
+    "ks": 1.0,
+    "confidence": 0.85,
+    "reasoning": "Stage: germination (criticality weight 0.80\u00d7). Root-zone depletion Dr = 4.9 mm (RAW = 45.6 mm, TAW = 57.0 mm). Water stress coefficient Ks = 1.000 (no water stress). No irrigation required at this time.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: fallow"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.85,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 6,
+    "decision_date": "2024-08-15",
+    "crop_class": "paddy_rice",
+    "irrigate": true,
+    "depth_mm": 15.0,
+    "volume_liters_ha": 150.0,
+    "days_until_critical": 1,
+    "current_depletion_mm": 15.8,
+    "raw_mm": 19.0,
+    "taw_mm": 95.0,
+    "stress_flag": true,
+    "stage": "reproductive",
+    "stress_level": "severe",
+    "ks": 1.0,
+    "confidence": 0.9,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 15.8 mm (RAW = 19.0 mm, TAW = 95.0 mm). Water stress coefficient Ks = 1.000 (no water stress). ML stress detector triggered (prob > 0.70); FAO-56 not yet at RAW (~1 day(s) to critical depletion). Precautionary irrigation advised.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: paddy_rice"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.9,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 7,
+    "decision_date": "2024-08-15",
+    "crop_class": "cotton",
+    "irrigate": false,
+    "depth_mm": 0.0,
+    "volume_liters_ha": 0.0,
+    "days_until_critical": 999,
+    "current_depletion_mm": 23.0,
+    "raw_mm": 160.6,
+    "taw_mm": 247.0,
+    "stress_flag": true,
+    "stage": "reproductive",
+    "stress_level": "moderate",
+    "ks": 1.0,
+    "confidence": 0.85,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 23.0 mm (RAW = 160.6 mm, TAW = 247.0 mm). Water stress coefficient Ks = 1.000 (no water stress). ML stress detector triggered (prob > 0.70); FAO-56 not yet at RAW (~999 day(s) to critical depletion). Precautionary irrigation advised.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: cotton"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.85,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  },
+  {
+    "field_id": 8,
+    "decision_date": "2024-08-15",
+    "crop_class": "maize",
+    "irrigate": true,
+    "depth_mm": 15.0,
+    "volume_liters_ha": 150.0,
+    "days_until_critical": 23,
+    "current_depletion_mm": 92.3,
+    "raw_mm": 156.8,
+    "taw_mm": 285.0,
+    "stress_flag": true,
+    "stage": "reproductive",
+    "stress_level": "severe",
+    "ks": 1.0,
+    "confidence": 0.9,
+    "reasoning": "Stage: reproductive (criticality weight 1.20\u00d7). Root-zone depletion Dr = 92.3 mm (RAW = 156.8 mm, TAW = 285.0 mm). Water stress coefficient Ks = 1.000 (no water stress). ML stress detector triggered (prob > 0.70); FAO-56 not yet at RAW (~23 day(s) to critical depletion). Precautionary irrigation advised.",
+    "provenance": {
+      "sources": [
+        "ERA5-Land (ECMWF) \u2014 daily weather",
+        "SoilGrids / NBSS&LUP \u2014 soil WHC",
+        "FAO-56 dual-Kc SWB (Allen et al. 1998)",
+        "StageConditionedStressDetector \u2014 crop: maize"
+      ],
+      "acquisition_date": "2024-06-01",
+      "model_version": "v1.0.0",
+      "confidence": 0.9,
+      "generated_at": "2026-06-14T09:08:07Z",
+      "extra": {}
+    }
+  }
+]

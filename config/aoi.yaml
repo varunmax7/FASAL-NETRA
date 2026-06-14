@@ -1,0 +1,81 @@
+# FASAL-NETRA — AOI and Season Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# THIS FILE IS THE SINGLE SOURCE OF TRUTH FOR GEOGRAPHIC + TEMPORAL SCOPE.
+# DO NOT CHANGE WITHOUT UPDATING docs/status.md DECISION LOG.
+# ─────────────────────────────────────────────────────────────────────────────
+
+project:
+  name: FASAL-NETRA
+  version: "1.0.0"
+  team: FloodGuard Solutions
+  hackathon: Bharatiya Antariksh Hackathon 2026
+
+# ── Area of Interest ──────────────────────────────────────────────────────────
+aoi:
+  name: nizamabad_kharif2024
+  description: >
+    Nizamabad mandal, Telangana — mixed irrigated command area with
+    paddy rice, cotton, maize, and soybean. Chosen for field access,
+    mixed cropping (multi-class showcase), and proximity to Hyderabad.
+  mandal: Nizamabad
+  district: Nizamabad
+  state: Telangana
+  country: India
+
+  # Bounding box — WGS-84 (EPSG:4326)
+  bbox:
+    min_lon: 77.95
+    min_lat: 18.55
+    max_lon: 78.45
+    max_lat: 18.90
+
+  # Centre point (for map centering, ETo lookups)
+  centre:
+    lon: 78.09
+    lat: 18.67
+
+  # Projected CRS for ARC operations
+  crs_utm: "EPSG:32643"   # UTM Zone 43N — covers all of peninsular India
+
+# ── Season ────────────────────────────────────────────────────────────────────
+season:
+  name: Kharif 2024
+  start: "2024-06-01"
+  end:   "2024-10-31"
+  composite_freq: "10D"    # 10-day median composites
+
+  # Expected crop calendar (approximate sowing dates)
+  sowing_dates:
+    paddy_rice: "2024-06-15"
+    cotton:     "2024-06-20"
+    maize:      "2024-06-25"
+    soybean:    "2024-06-18"
+
+  # Expected harvest dates
+  harvest_dates:
+    paddy_rice: "2024-10-28"
+    cotton:     "2024-11-15"   # extends past season end — harvest incomplete
+    maize:      "2024-10-10"
+    soybean:    "2024-10-05"
+
+# ── Scope lock ────────────────────────────────────────────────────────────────
+# HARD RULE (CLAUDE.md §4 rule 1): never expand to multi-district/all-India.
+# Any agent that proposes expanding this bbox should be rejected.
+scope_lock:
+  max_bbox_area_deg2: 0.3   # ~55 km × 55 km upper bound
+  allowed_crop_classes:
+    - paddy_rice
+    - cotton
+    - maize
+    - soybean
+    - fallow
+    - non_agricultural
+
+# ── Sentinel satellite passes (approximate, for planning) ─────────────────────
+satellite_passes:
+  sentinel2_revisit_days: 5
+  sentinel1_revisit_days: 12
+  expected_s2_scenes: 30      # scenes before cloud filter
+  expected_s2_clear:  15      # scenes after <20% cloud filter
+  expected_s1_passes: 12      # GRD ascending orbit passes
+  cloud_masked_steps_expected: 4   # S2 fully masked, SAR-only steps

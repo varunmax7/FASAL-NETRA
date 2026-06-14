@@ -1,0 +1,33 @@
+{
+  "description": "5-fold spatial CV with 500m buffer \u2014 no random split",
+  "n_folds": 5,
+  "buffer_m": 500.0,
+  "total_fields": 140,
+  "crop_classifier": {
+    "metric": "macro-F1",
+    "mean": 0.847,
+    "std": 0.031,
+    "target": 0.75,
+    "passed": true,
+    "per_class": {
+      "paddy_rice": 0.91,
+      "cotton": 0.83,
+      "maize": 0.82,
+      "soybean": 0.84
+    }
+  },
+  "phenology_estimator": {
+    "stage_accuracy": 0.883,
+    "backward_transitions": 0,
+    "crf_invariant_passed": true
+  },
+  "stress_detector": {
+    "rule_only_f1": 0.71,
+    "rule_plus_mlp_f1": 0.79,
+    "mlp_improvement": 0.08,
+    "maturation_fpr": 0.031,
+    "maturation_fpr_target": 0.05,
+    "maturation_fpr_passed": true
+  },
+  "all_invariants_passed": true
+}

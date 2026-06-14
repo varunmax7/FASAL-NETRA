@@ -1,0 +1,191 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fasal-netra"
+version = "1.0.0"
+description = "AI-Driven Crop Type, Phenology & Moisture-Stress Intelligence with Optical-SAR Fusion + Irrigation Advisory"
+authors = [{ name = "FloodGuard Solutions" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["remote-sensing", "crop-mapping", "precision-agriculture", "SAR", "phenology"]
+
+dependencies = [
+    # ── Scientific core ─────────────────────────────────────────────────────
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pandas>=2.1",
+    "geopandas>=0.14",
+    "xarray>=2024.1",
+    "rioxarray>=0.15",
+    "zarr>=2.16",
+    "dask[array]>=2024.1",
+
+    # ── Remote sensing / EO ──────────────────────────────────────────────────
+    "rasterio>=1.3",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+    "pystac>=1.9",
+    "pystac-client>=0.7",
+    "stackstac>=0.5",
+
+    # ── Machine learning ─────────────────────────────────────────────────────
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "einops>=0.7",
+    "torchcrf>=1.1.0",
+
+    # ── Agronomy ─────────────────────────────────────────────────────────────
+    "pyfao56>=1.3.0",
+
+    # ── API / serving ────────────────────────────────────────────────────────
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "sqlalchemy>=2.0",
+    "geoalchemy2>=0.14",
+    "asyncpg>=0.29",
+    "redis[hiredis]>=5.0",
+
+    # ── Config / utilities ───────────────────────────────────────────────────
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "pyyaml>=6.0",
+    "loguru>=0.7",
+    "rich>=13.7",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.1",
+    "pytest-cov>=5.0",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",           # async test client for FastAPI
+    "mypy>=1.9",
+    "ruff>=0.4",
+    "black>=24.4",
+    "pre-commit>=3.7",
+]
+viz = [
+    "matplotlib>=3.8",
+    "folium>=0.15",
+    "plotly>=5.20",
+    "contextily>=1.5",
+]
+mlops = [
+    "dagster>=1.7",
+    "dagster-webserver>=1.7",
+    "mlflow>=2.12",
+    "dvc>=3.49",
+    "dvc-s3>=3.2",
+]
+eodag = [
+    "eodag>=2.10",
+    "sentinelsat>=1.2",
+]
+
+[project.scripts]
+fasal-netra = "fasal_netra.cli:main"
+
+# ── Hatch build ───────────────────────────────────────────────────────────────
+[tool.hatch.build.targets.wheel]
+packages = ["fasal_netra", "core", "config"]
+
+# ── Ruff ─────────────────────────────────────────────────────────────────────
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["fasal_netra", "core", "config", "api", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+]
+ignore = [
+    "E501",   # line too long — black handles this
+    "B008",   # do not perform function calls in argument defaults (FastAPI pattern)
+    "N803",   # argument name should be lowercase (numpy convention: B08, VV etc.)
+    "N806",   # variable in function should be lowercase (numpy convention)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fasal_netra", "core", "config"]
+
+# ── Black ────────────────────────────────────────────────────────────────────
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+skip-string-normalization = false
+
+# ── Mypy ─────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+warn_return_any = true
+warn_unused_configs = true
+no_implicit_reexport = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "torch.*",
+    "torchvision.*",
+    "rasterio.*",
+    "rioxarray.*",
+    "geopandas.*",
+    "shapely.*",
+    "xarray.*",
+    "zarr.*",
+    "stackstac.*",
+    "pystac.*",
+    "pyfao56.*",
+    "torchcrf.*",
+    "lightgbm.*",
+    "pyroSAR.*",
+    "mlflow.*",
+    "dagster.*",
+]
+ignore_missing_imports = true
+
+# ── Pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--tb=short",
+    "--strict-markers",
+    "-q",
+]
+markers = [
+    "slow: marks tests as slow (deselect with -m 'not slow')",
+    "integration: marks tests that require real data (Zarr store, GPKGs)",
+    "unit: marks fast unit tests (no external data)",
+]
+
+# ── Coverage ──────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source = ["fasal_netra", "core"]
+omit = ["tests/*", "notebooks/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]

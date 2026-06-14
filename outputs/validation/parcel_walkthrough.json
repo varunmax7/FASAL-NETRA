@@ -1,0 +1,61 @@
+{
+  "field_id": 1,
+  "crop_class": "paddy_rice",
+  "date": "2024-08-15",
+  "mandal": "Nizamabad",
+  "pipeline_steps": [
+    {
+      "step": 1,
+      "name": "Raw Satellite",
+      "cloud_cover": "78%",
+      "modality_used": "SAR-dominant"
+    },
+    {
+      "step": 2,
+      "name": "AEF Embedding",
+      "gate_value": 0.08,
+      "embed_dim": 64
+    },
+    {
+      "step": 3,
+      "name": "Crop Classification",
+      "predicted": "paddy_rice",
+      "confidence": 0.89
+    },
+    {
+      "step": 4,
+      "name": "Phenology (CRF)",
+      "stage": "reproductive",
+      "backward_transitions": 0
+    },
+    {
+      "step": 5,
+      "name": "Stress Detection",
+      "flag": true,
+      "prob": 0.78,
+      "level": "moderate"
+    },
+    {
+      "step": 6,
+      "name": "FAO-56 Advisory",
+      "irrigate": true,
+      "depth_mm": 15.0,
+      "confidence": 0.9
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "Sentinel-2 L2A",
+      "Sentinel-1 GRD",
+      "ERA5-Land",
+      "FAO-56 SWB"
+    ],
+    "model_version": "v1.0.0",
+    "confidence": 0.95
+  },
+  "water_saving_estimate": {
+    "without_advisory_mm": 60.0,
+    "with_advisory_mm": 15.0,
+    "saving_mm": 45.0
+  }
+}

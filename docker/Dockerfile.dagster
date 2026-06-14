@@ -1,0 +1,28 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir \
+    dagster dagster-webserver dagster-graphql \
+    pydantic>=2.5 loguru numpy pandas \
+    && pip install --no-cache-dir -r requirements.txt
+
+COPY core/ ./core/
+COPY config/ ./config/
+COPY fasal_netra/ ./fasal_netra/
+COPY dagster_pipeline/ ./dagster_pipeline/
+
+ENV PYTHONPATH=/app
+ENV DAGSTER_HOME=/dagster_home
+ENV MLFLOW_TRACKING_URI=http://mlflow:5000
+
+RUN mkdir -p /dagster_home
+
+# Dagster webserver
+EXPOSE 3000
+CMD ["dagster-webserver", "-h", "0.0.0.0", "-p", "3000", "-m", "dagster_pipeline.definitions"]
